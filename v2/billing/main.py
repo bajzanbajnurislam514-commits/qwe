@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from billing.repository import CsvOrderRepository
 from billing.service import BillingService
 
@@ -15,4 +16,7 @@ def run_billing(input_path: Path, output_path: Path) -> None:
 
 
 if __name__ == "__main__":
-    run_billing(Path("orders.csv"), Path("report.txt"))
+    try:
+        run_billing(Path("orders.csv"), Path("report.txt"))
+    except (OSError, ValueError) as error:
+        raise SystemExit(f"Billing failed: {error}") from error
