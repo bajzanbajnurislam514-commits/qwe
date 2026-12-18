@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+
 from billing.models import ClientType, TariffType
 
 

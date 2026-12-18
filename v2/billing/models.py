@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 
 VAT_RATE: float = 0.12
 MIN_ORDER_PRICE: float = 150.0
@@ -7,7 +7,7 @@ PROMO_CODE_BONUS: float = 300.0
 ACTIVE_PROMO_CODE: str = "SALE2026"
 
 
-class TariffType(str, Enum):
+class TariffType(StrEnum):
     EXPRESS = "EXPRESS"
     STANDARD = "STANDARD"
     ECONOMY = "ECONOMY"
@@ -15,7 +15,7 @@ class TariffType(str, Enum):
     NIGHT = "NIGHT"
 
 
-class ClientType(str, Enum):
+class ClientType(StrEnum):
     VIP = "VIP"
     PARTNER = "PARTNER"
     REGULAR = "REGULAR"
