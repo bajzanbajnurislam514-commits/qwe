@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from enum import Enum
+from math import isfinite
 
 VAT_RATE: float = 0.12
 MIN_ORDER_PRICE: float = 150.0
@@ -32,8 +33,15 @@ class OrderRequest:
     promo_code: str | None = None
 
     def __post_init__(self) -> None:
-        if self.weight <= 0 or self.distance <= 0:
-            raise ValueError(f"Invalid dimensions for order {self.order_id}")
+        if not self.order_id.strip():
+            raise ValueError("Order ID must not be empty")
+
+        dimensions = (self.weight, self.distance)
+        if any(not isfinite(value) or value <= 0 for value in dimensions):
+            raise ValueError(
+                f"Invalid dimensions for order {self.order_id}: "
+                "weight and distance must be finite and positive"
+            )
 
 
 @dataclass(frozen=True)
