@@ -1,0 +1,6 @@
+ID: ORD-1 | Client: VIP | Tariff: EXPRESS | Sum: 1734.60
+ID: ORD-2 | Client: REGULAR | Tariff: STANDARD | Sum: 2128.00
+ID: ORD-3 | Client: NEW | Tariff: DRONE | Sum: 3696.00
+ID: ORD-4 | Client: PARTNER | Tariff: ECONOMY | Sum: 1503.04
+ID: ORD-5 | Client: VIP | Tariff: NIGHT | Sum: 2827.44
+TOTAL REVENUE: 11889.08
